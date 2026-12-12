@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desafio · Bíblia para Jovens</title>
+<meta name="robots" content="noindex">
+<!--
+  Página do link de desafio. Publicar no site (GitHub Pages) e pôr o endereço em
+  appConfig.challengeWebBase, ex.: https://<usuario>.github.io/desafio/
+  - Quem tem o app: abre direto no desafio (link bibliajovens://).
+  - Quem não tem: vê o código e o botão da Google Play.
+  Nada é enviado a servidor nenhum: o código e o placar estão só no endereço.
+-->
+<style>
+  :root { color-scheme: light dark; --p:#5B2EE6; --pc:#E8DDFF; --on:#1C1B1F; --sub:#49454F; --bg:#FFFBFF; }
+  @media (prefers-color-scheme: dark) { :root { --p:#CDBDFF; --pc:#4A1BCC; --on:#E6E0E9; --sub:#CAC4D0; --bg:#141218; } }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--on); display:flex; min-height:100vh; align-items:center; justify-content:center; }
+  main { max-width:420px; padding:32px 24px; text-align:center; }
+  h1 { font-size:26px; margin:0 0 8px; }
+  p { color:var(--sub); line-height:1.5; }
+  .code { display:flex; gap:8px; justify-content:center; margin:24px 0; }
+  .code span { width:44px; height:56px; border-radius:16px; background:var(--pc); display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:700; }
+  a.btn { display:block; margin-top:12px; padding:14px; border-radius:999px; background:var(--p); color:#fff; text-decoration:none; font-weight:600; }
+  a.alt { background:transparent; color:var(--p); border:1px solid var(--sub); }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Você recebeu um desafio</h1>
+  <p id="sub">Quiz da Bíblia com as mesmas perguntas para todo mundo.</p>
+  <div class="code" id="code" aria-label="Código do desafio"></div>
+  <a class="btn" id="open" href="#">Abrir no app</a>
+  <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.nolascoapps.bibliajovens">Baixar na Google Play</a>
+  <p>Já instalou? Abra o app, vá em Quiz › Entrar num desafio e digite o código.</p>
+</main>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var code = (q.get('c') || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 6);
+    var name = (q.get('n') || '').slice(0, 20);
+    var r = (q.get('r') || '').replace(/[^0-9A-Z]/gi, '').slice(0, 4);
+    var box = document.getElementById('code');
+    code.split('').forEach(function (ch) { var s = document.createElement('span'); s.textContent = ch; box.appendChild(s); });
+    if (name) document.getElementById('title').textContent = name + ' te desafiou!';
+    var path = 'desafio/' + code + (name && r ? '?n=' + encodeURIComponent(name) + '&r=' + r : '');
+    var store = 'https://play.google.com/store/apps/details?id=com.nolascoapps.bibliajovens';
+    var isAndroid = /Android/i.test(navigator.userAgent);
+    var link = isAndroid
+      ? 'intent://' + path + '#Intent;scheme=bibliajovens;package=com.nolascoapps.bibliajovens;S.browser_fallback_url=' + encodeURIComponent(store) + ';end'
+      : 'bibliajovens://' + path;
+    document.getElementById('open').href = link;
+    if (code.length === 6 && isAndroid) setTimeout(function () { location.href = link; }, 300);
+  })();
+</script>
+</body>
+</html>
